@@ -212,6 +212,15 @@ public protocol PanModalPresentable: AnyObject {
     var panModalMaxWidth: CGFloat? { get }
 
     /**
+     Left and right insets of the area of the container view the pan modal can use.
+     Return non-zero values to keep that space free, e.g. under a system side bar.
+     `panModalMaxWidth` applies to the remaining width and the modal is centered in it.
+
+     Default value is `.zero`.
+     */
+    var panModalLateralInsets: UIEdgeInsets { get }
+
+    /**
      Asks the delegate if the pan modal should begin to track the pan gesture.
      
      Return false to not track the pan gesture and possibly let other observers track the gesture

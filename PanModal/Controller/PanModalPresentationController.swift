@@ -395,8 +395,10 @@ private extension PanModalPresentationController {
     func adjustPresentedViewFrame() {
         guard let frame = containerView?.frame else { return }
     
-        let width = min(frame.width, presentable?.panModalMaxWidth ?? .greatestFiniteMagnitude)
-        let xOffset = (frame.width - width) / 2
+        let insets = presentable?.panModalLateralInsets ?? .zero
+        let availableWidth = max(0, frame.width - insets.left - insets.right)
+        let width = min(availableWidth, presentable?.panModalMaxWidth ?? .greatestFiniteMagnitude)
+        let xOffset = insets.left + (availableWidth - width) / 2
         let adjustedSize = CGSize(width: width, height: frame.size.height - anchoredYPosition)
         let panFrame = panContainerView.frame
         panContainerView.frame.size = CGSize(width: width, height: frame.height)

@@ -116,6 +116,10 @@ public extension PanModalPresentable where Self: UIViewController {
     var panModalMaxWidth: CGFloat? {
         nil
     }
+
+    var panModalLateralInsets: UIEdgeInsets {
+        .zero
+    }
     
     func shouldBeginPanGesture(_ panModalGestureRecognizer: UIPanGestureRecognizer) -> Bool {
         return true
